@@ -24,4 +24,10 @@ export const experiments: readonly Experiment[] = [
     path: '/mushika-run',
     description: 'Ganpati’s mouse runs three festive lanes. Eat modaks before Hunger catches you.',
   },
+  {
+    id: 'fish-tank',
+    title: 'Fish Tank',
+    path: '/fish-tank',
+    description: 'A bright aquarium. Any key makes something happen.',
+  },
 ]

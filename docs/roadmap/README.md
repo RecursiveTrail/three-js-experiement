@@ -13,7 +13,7 @@ This folder is the queue. Each experiment is a new route. One new primitive per 
 | Queued | Rapier knock-over | `/knock-over` | Rapier physics |
 | Queued | Scroll image tube | `/scroll-tube` | Scroll ↔ WebGL sync |
 
-Off-ladder festival scenes (not GPU-ladder items): Dahi Handi (`/dahi-handi`), Mushika Run (`/mushika-run`, portrait-first).
+Off-ladder (not GPU-ladder items): Dahi Handi (`/dahi-handi`), Mushika Run (`/mushika-run`, portrait-first), Fish Tank (`/fish-tank`, toddler aquarium). Shader pond stays the next GPU-ladder row.
 
 Full write-up: [2026-09-05-experiment-ladder.md](./2026-09-05-experiment-ladder.md)
 

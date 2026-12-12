@@ -13,6 +13,7 @@ npm run dev
 - `/cat-world` — backyard cat. Mash the keyboard.
 - `/dahi-handi` — little Krishna smashes hanging dahi handis.
 - `/mushika-run` — Mushika runs three festive lanes. Portrait-first.
+- `/fish-tank` — a bright aquarium. Any key makes something happen.
 
 ```bash
 npm test
@@ -54,6 +55,16 @@ Procedural mesh mouse on a recycled Ganesh-night street.
 - Five named pandal gates. The pilgrimage list is this run only.
 
 Assets: `public/assets/mushika-run`. Licenses: `public/assets/mushika-run/ATTRIBUTION.md`.
+
+## Fish Tank
+
+A glass aquarium for a toddler. Fish are already swimming when the page opens.
+
+- Any key or a click cycles feed, bubbles, a visitor, then a water tint.
+- Five friends (Bub, Gold, Dot, Zip, Pip) can earn up to three stars. Stars only go up, and a reload clears them.
+- Mute is a button. Keys never mute the tank.
+
+Assets: `public/assets/fish-tank`. Licenses: `public/assets/fish-tank/ATTRIBUTION.md`.
 
 ## Roadmap
 

@@ -1,0 +1,29 @@
+# Fish Tank asset licenses
+
+All bundled third-party files are CC0 (public domain). Attribution is not required; listed here so we remember the source.
+
+## Quaternius (CC0)
+
+[Animated Fish Pack](https://quaternius.com/packs/animatedfish.html) — April 2018. The pack's `License.txt` is CC0 1.0 Universal ([legal code](https://creativecommons.org/publicdomain/zero/1.0/)). Same pack, uploaded by the author: [OpenGameArt — Animated Fish](https://opengameart.org/content/animated-fish).
+
+FBX was converted to GLB once. Only the three small fish are included. Shark and whale were not converted. Dolphin and manta ray were left out so the school reads as pet fish.
+
+| File | Source file | Notes |
+|---|---|---|
+| `fish1.glb` | `FBX/Fish1.fbx` | Clip renamed to `Swim` |
+| `fish2.glb` | `FBX/Fish2.fbx` | Clip renamed to `Swim` |
+| `fish3.glb` | `FBX/Fish3.fbx` | Clownfish. Clip renamed to `Swim` |
+
+## MiniPoly (CC0)
+
+[Coral Reef Set](https://poly.pizza/m/74GL45Fvdh) by MiniPoly. Public Domain (CC0 1.0).
+
+The [Coral Reef Kit bundle](https://poly.pizza/bundle/Coral-Reef-Kit-ghN8EmbYa6) also lists Coral Reef Set2, Set3, Set4, Set5, and Set6 under CC-BY 3.0. Those files are not in this folder.
+
+| File | Source | Notes |
+|---|---|---|
+| `coral.glb` | Coral Reef Set GLB | Eight coral meshes, one shared texture |
+
+## Made in this repo
+
+Sand, glass, water, rocks, plants, bubbles, and flakes are code-built. They are not third-party files.

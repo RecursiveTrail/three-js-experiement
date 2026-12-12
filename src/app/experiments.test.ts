@@ -13,4 +13,8 @@ describe('experiments', () => {
   it('lists Mushika Run at /mushika-run', () => {
     expect(experiments.some((e) => e.id === 'mushika-run' && e.path === '/mushika-run')).toBe(true)
   })
+
+  it('lists Fish Tank at /fish-tank', () => {
+    expect(experiments.some((e) => e.id === 'fish-tank' && e.path === '/fish-tank')).toBe(true)
+  })
 })
