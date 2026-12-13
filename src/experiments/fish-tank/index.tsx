@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { FishTank } from './FishTank'
 import { FishTankBoundary } from './FishTankBoundary'
 import { Overlays } from './Overlays'
@@ -7,6 +8,7 @@ import { useFishTankShell } from './viewport'
 export function FishTankPage() {
   const { tank, muted, toggleMuted, onAte, onTick, rootRef } = useFishTank()
   const shell = useFishTankShell()
+  const [lookSeq, setLookSeq] = useState(0)
   return (
     <div
       ref={rootRef}
@@ -31,10 +33,15 @@ export function FishTankPage() {
             </div>
           }
         >
-          <FishTank tank={tank} onAte={onAte} onTick={onTick} />
+          <FishTank tank={tank} lookSeq={lookSeq} onAte={onAte} onTick={onTick} />
         </FishTankBoundary>
       </div>
-      <Overlays tank={tank} muted={muted} onToggleMute={toggleMuted} />
+      <Overlays
+        tank={tank}
+        muted={muted}
+        onToggleMute={toggleMuted}
+        onLook={() => setLookSeq((seq) => seq + 1)}
+      />
     </div>
   )
 }

@@ -10,14 +10,27 @@ const FRIEND_COLOR_BY_NAME: Record<FriendName, string> = {
   Pip: FISH_ROSTER.find((f) => f.friend === 'Pip')?.color ?? '#c084fc',
 }
 
+const pillButton = {
+  pointerEvents: 'auto' as const,
+  cursor: 'pointer',
+  border: 'none',
+  borderRadius: 999,
+  padding: '6px 14px',
+  fontWeight: 600,
+  color: '#0f2d4a',
+  background: 'rgba(255, 255, 255, 0.72)',
+}
+
 export function Overlays({
   tank,
   muted,
   onToggleMute,
+  onLook,
 }: {
   tank: TankState
   muted: boolean
   onToggleMute: () => void
+  onLook: () => void
 }) {
   return (
     <div
@@ -55,31 +68,40 @@ export function Overlays({
           </Link>
         </div>
 
-        <button
-          type="button"
-          tabIndex={-1}
-          onPointerDown={(event) => {
-            event.stopPropagation()
-            event.preventDefault()
-            onToggleMute()
-          }}
-          onKeyDown={(event) => {
-            event.preventDefault()
-            event.stopPropagation()
-          }}
-          style={{
-            pointerEvents: 'auto',
-            cursor: 'pointer',
-            border: 'none',
-            borderRadius: 999,
-            padding: '6px 14px',
-            fontWeight: 600,
-            color: '#0f2d4a',
-            background: 'rgba(255, 255, 255, 0.72)',
-          }}
-        >
-          {muted ? 'Unmute' : 'Mute'}
-        </button>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button
+            type="button"
+            tabIndex={-1}
+            onPointerDown={(event) => {
+              event.stopPropagation()
+              event.preventDefault()
+              onLook()
+            }}
+            onKeyDown={(event) => {
+              event.preventDefault()
+              event.stopPropagation()
+            }}
+            style={pillButton}
+          >
+            Look
+          </button>
+          <button
+            type="button"
+            tabIndex={-1}
+            onPointerDown={(event) => {
+              event.stopPropagation()
+              event.preventDefault()
+              onToggleMute()
+            }}
+            onKeyDown={(event) => {
+              event.preventDefault()
+              event.stopPropagation()
+            }}
+            style={pillButton}
+          >
+            {muted ? 'Unmute' : 'Mute'}
+          </button>
+        </div>
       </div>
 
       {tank.visitorName ? (

@@ -63,6 +63,8 @@ A glass aquarium for a toddler. Fish are already swimming when the page opens.
 - Any key or a click cycles feed, bubbles, a visitor, then a water tint.
 - Five friends (Bub, Gold, Dot, Zip, Pip) can earn up to three stars. Stars only go up, and a reload clears them.
 - Mute is a button. Keys never mute the tank.
+- Look, beside Mute, jumps to the next view. The camera also eases on its own. Keys do not move it.
+- One photo red sea bream swims with the school. It is not a friend.
 
 Assets: `public/assets/fish-tank`. Licenses: `public/assets/fish-tank/ATTRIBUTION.md`.
 

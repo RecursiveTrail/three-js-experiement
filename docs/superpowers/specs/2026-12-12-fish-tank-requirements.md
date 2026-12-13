@@ -55,13 +55,14 @@ The first press may also start audio, because browsers block sound until a gestu
 |---|---|
 | Route | `/fish-tank`, id `fish-tank`, title `Fish Tank` |
 | Ladder | Off-ladder. Shader pond stays next. |
-| Camera | Outside the glass, looking in along −z. `frame.ts` places it so the front glass covers the viewport, including a phone held sideways. The page shell is the visual viewport (`viewport.ts`), not `100vw`, so the mobile browser bar does not leave the tank hanging off the side. Pixel ratio is capped at 2. |
+| Camera | Three views outside the glass. Each one still fills the screen, including a phone held sideways. The shell stays the visual viewport. See Views. |
 | School | About 18 low-poly fish inside the water volume. Five are friends. Small fish only. |
 | Giants | Shark and whale from the same CC0 pack. One at a time, a slow back-of-tank pass about every 90 seconds, alternating shark then whale. Not tied to keys. |
 | Friends | Bub, Gold, Dot, Zip, Pip. Distinct bright colors. |
 | Stars | A friend that eats flakes gains one star, cap 3. Stars only go up. In memory for this page load. Overlay is shapes, not a sentence. |
 | Input | Any key or click. Debounce ~400 ms. Key repeat ignored. |
 | Mute | Button only, corner of the HTML overlay. |
+| Look | A second button, not a key. Skips to the next camera view. |
 | Audio | Short synthesized blip on a press. No asset hunt. Quiet. No startle. |
 | Stack | The repo stack only. No new npm dependencies. |
 | Water | `MeshPhysicalMaterial` glass and a tinted water volume. See Tech. |
@@ -114,6 +115,32 @@ Checked and not used:
 - Khronos `BarramundiFish.glb` is one realistic static fish.
 - [Left It Running reef kit](https://leftitrunning.itch.io/underwater-reef-shipwreck-kit) is CC0 GLB and has coral, kelp, and rocks, and it is AI-code-built. Out of this slice.
 
+## Views
+
+The toddler mashes keys and cannot drag. Keys stay on food, bubbles, visitor, and color. The 3D shows itself by moving the camera.
+
+Three views, always outside the glass, always looking at the tank center, camera up is +y:
+
+1. **Front.** The current view: on +z, looking along −z.
+2. **Corner.** About 40 degrees around the tank, same height, so the side of the glass comes into view.
+3. **High.** In front, raised so the look tilts down about 25 degrees and the waterline reads.
+
+Each view uses the same cover-fit idea as `frame.ts`: the glass fills that window, including landscape phones. The camera eases from one view to the next. It holds about 12 seconds, then spends about 2.5 seconds moving. Order is front, corner, high, then front again.
+
+A **Look** button, beside Mute, jumps to the next view and starts the hold again. Keys do not move the camera. No drag, no device tilt.
+
+Extract the view index from elapsed time plus button skips as a pure function and unit-test it: at 0 seconds the view is front, just before 12 seconds it is still front, after the move it is corner, and one skip advances one view.
+
+## One photo fish
+
+Keep the low-poly school. Add a single photo fish so the parent can compare.
+
+Download [fish-kit.zip](https://cda-social.github.io/fish/kit/fish-kit.zip) (CC0, Fish Kit by なちゃっと). Commit only `madai.glb` (red sea bream). Record the source in `ATTRIBUTION.md`. Do not commit the zip, the shader runtime `fish-kit.js`, or the other species. That runtime targets Three r187 and is not how this scene swims.
+
+The GLB has no animation clips. Cruise it with the school, and give the body a gentle sway in code. The kit's fish faces +z; measure that and mount it so the nose points along travel. Scale it to sit with the small fish, inside the water. Do not recolor it. It is not a friend.
+
+If `madai.glb` is missing from the zip, stop and say so. Do not substitute another pack.
+
 ## Realism
 
 The tank currently reads as flat color: a yellow sand box, one even blue volume, and a light from the corner. Make it read as an aquarium. Stay on the materials already locked. No new npm package. Do not undo fullscreen, the landscape visual-viewport shell, or the rare shark and whale.
@@ -158,6 +185,9 @@ Leave these out. They are a different experiment, or they are too heavy for the 
 - [ ] The giant schedule is shark at about 90 seconds, whale at about 180 seconds, one at a time, and mashing keys does not spawn another.
 - [ ] Light falls from above the tank. A waterline surface moves. The back of the water is deeper blue than the front. Sand is grained, not a flat color. Fish catch the light and keep their colors.
 - [ ] Fullscreen framing and the mobile landscape visual-viewport shell are still in place.
+- [ ] The view eases front, then corner, then high, about every 12 seconds, and stays outside the glass.
+- [ ] A Look button skips to the next view. Keys do not move the camera.
+- [ ] One photo madai swims with the school, textured, not recolored. The low-poly friends are still there. `fish-kit.js` is not in the repo.
 - [ ] `public/assets/fish-tank/ATTRIBUTION.md` lists every third-party file and its CC0 source.
 - [ ] `learningNotes/fish-tank.md` exists.
 - [ ] `npm test` passes, including the new list assertion and the press-cycle unit test.

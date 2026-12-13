@@ -24,6 +24,15 @@ export const FISH_SPECIES: readonly FishSpecies[] = [
 ]
 
 export const CORAL_URL = 'assets/fish-tank/coral.glb'
+
+/** Photo red sea bream. Not a school species and not a friend. */
+export const MADAI_URL = 'assets/fish-tank/madai.glb'
+
+/**
+ * Raw GLB length along +X is about 0.451. 0.72 brings the world length
+ * in line with the small Quaternius fish (~0.32) so it sits in the water.
+ */
+export const MADAI_SCALE = 0.72
 export const SWIM_CLIP_NAME = 'Swim'
 
 export const GIANT_ASSETS = {

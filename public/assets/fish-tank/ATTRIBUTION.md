@@ -26,6 +26,16 @@ The [Coral Reef Kit bundle](https://poly.pizza/bundle/Coral-Reef-Kit-ghN8EmbYa6)
 |---|---|---|
 | `coral.glb` | Coral Reef Set GLB | Eight coral meshes, one shared texture |
 
+## Fish Kit (CC0)
+
+[Fish Kit](https://cda-social.github.io/fish/kit/fish-kit.zip) by なちゃっと (nachat). The zip's `LICENSE.txt` begins "Fish Kit — CC0 1.0 Universal" and dedicates the models, photos, code, and scripts to the public domain under CC0 1.0 ([legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode)).
+
+Only the red sea bream is in this folder. The kit's other species, cover photos, and `fish-kit.js` shader runtime are not included. The GLB has no animation clips. three.js embedded in the kit's `example.html` is MIT and is not part of this folder.
+
+| File | Source file | Notes |
+|---|---|---|
+| `madai.glb` | `fish-kit/fish/madai.glb` | Red sea bream. Photo texture kept. No clips. |
+
 ## Made in this repo
 
 Sand, glass, water, rocks, plants, bubbles, and flakes are code-built. They are not third-party files.
