@@ -170,14 +170,15 @@ function useSandGrain() {
     canvas.height = 128
     const ctx = canvas.getContext('2d')
     if (!ctx) return null
-    ctx.fillStyle = '#e4c27a'
+    ctx.fillStyle = '#e7c98a'
     ctx.fillRect(0, 0, 128, 128)
-    for (let i = 0; i < 2400; i++) {
+    for (let i = 0; i < 900; i++) {
       const x = (i * 47) % 128
       const y = (i * 91) % 128
-      const n = (i * 17) % 70
-      ctx.fillStyle = `rgb(${186 + n}, ${148 + (n % 36)}, ${68 + (n % 24)})`
-      ctx.fillRect(x, y, 1 + (i % 2), 1 + (i % 2))
+      const dark = i % 3 === 0
+      ctx.fillStyle = dark ? '#8d6436' : '#fff1c4'
+      const size = 2 + (i % 3)
+      ctx.fillRect(x, y, size, size)
     }
     const tex = new CanvasTexture(canvas)
     tex.wrapS = RepeatWrapping
@@ -219,15 +220,17 @@ function WaterSurface({ color }: { color: string }) {
   })
 
   return (
-    <mesh geometry={geom} position={[0, 1.3, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+    <mesh geometry={geom} position={[0, 1.32, 0]} rotation={[-Math.PI / 2, 0, 0]}>
       <meshPhysicalMaterial
-        color={color}
-        roughness={0.12}
+        color="#f4fbff"
+        attenuationColor={color}
+        attenuationDistance={0.45}
+        roughness={0.06}
         metalness={0}
-        transmission={0.45}
-        thickness={0.08}
+        transmission={0.55}
+        thickness={0.15}
         transparent
-        opacity={0.5}
+        opacity={0.85}
         side={DoubleSide}
         depthWrite={false}
       />
@@ -263,7 +266,7 @@ export function TankSet({ tint }: { tint: WaterTint | null }) {
       {/* Sand bed */}
       <mesh position={[0, SAND_TOP_Y - 0.05, 0]} receiveShadow>
         <boxGeometry args={[2.92, 0.1, 1.14]} />
-        <meshStandardMaterial color="#f0d59a" map={sandMap ?? undefined} roughness={0.92} />
+        <meshStandardMaterial color="#ffffff" map={sandMap ?? undefined} roughness={0.92} />
       </mesh>
 
       {/* Coral */}
