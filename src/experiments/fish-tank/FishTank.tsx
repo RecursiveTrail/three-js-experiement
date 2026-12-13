@@ -1,17 +1,23 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useLayoutEffect } from 'react'
 import { ExperienceCanvas } from '../../shared/r3f/ExperienceCanvas'
-import { CAMERA_FOV, CAMERA_POS, LOOK_AT } from './constants'
+import { CAMERA_FOV } from './constants'
+import { cameraForAspect } from './frame'
+import { Giants } from './Giants'
 import { Particles } from './Particles'
 import type { FriendName, TankState } from './reduce'
 import { School } from './School'
 import { TankSet } from './TankSet'
 
 function CameraRig() {
-  const { camera } = useThree()
+  const { camera, size } = useThree()
   useLayoutEffect(() => {
-    camera.lookAt(...LOOK_AT)
-  }, [camera])
+    const aspect = size.width / Math.max(size.height, 1)
+    const frame = cameraForAspect(aspect)
+    camera.position.set(...frame.position)
+    camera.lookAt(...frame.lookAt)
+    camera.updateProjectionMatrix()
+  }, [camera, size.height, size.width])
   return null
 }
 
@@ -32,11 +38,15 @@ export function FishTank({
   onTick: (nowMs: number) => void
 }) {
   return (
-    <ExperienceCanvas camera={{ position: CAMERA_POS, fov: CAMERA_FOV }}>
+    <ExperienceCanvas
+      camera={{ position: cameraForAspect(844 / 390).position, fov: CAMERA_FOV }}
+      dpr={[1, 2]}
+    >
       <CameraRig />
       <TickBridge onTick={onTick} />
       <TankSet tint={tank.tint} />
       <School tank={tank} onAte={onAte} />
+      <Giants />
       <Particles feedSeq={tank.feedSeq} bubbleSeq={tank.bubbleSeq} />
     </ExperienceCanvas>
   )

@@ -34,7 +34,9 @@ export function Overlays({
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          padding: 16,
+          paddingTop: 'max(12px, env(safe-area-inset-top))',
+          paddingRight: 'max(12px, env(safe-area-inset-right))',
+          paddingLeft: 'max(12px, env(safe-area-inset-left))',
         }}
       >
         <div style={{ pointerEvents: 'auto' }}>
@@ -102,8 +104,8 @@ export function Overlays({
       <div
         style={{
           position: 'absolute',
-          left: 16,
-          bottom: 16,
+          left: 'max(16px, env(safe-area-inset-left))',
+          bottom: 'max(16px, env(safe-area-inset-bottom))',
           display: 'flex',
           gap: 12,
           alignItems: 'center',

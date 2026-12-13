@@ -2,31 +2,38 @@ import { FishTank } from './FishTank'
 import { FishTankBoundary } from './FishTankBoundary'
 import { Overlays } from './Overlays'
 import { useFishTank } from './useFishTank'
+import { useFishTankShell } from './viewport'
 
 export function FishTankPage() {
   const { tank, muted, toggleMuted, onAte, onTick, rootRef } = useFishTank()
+  const shell = useFishTankShell()
   return (
     <div
       ref={rootRef}
+      className="fish-tank-shell"
       tabIndex={-1}
       style={{
-        height: '100vh',
-        width: '100vw',
+        position: 'fixed',
+        top: shell.top,
+        left: shell.left,
+        width: shell.width,
+        height: shell.height,
         overflow: 'hidden',
-        position: 'relative',
         outline: 'none',
-        background: '#b7e4ff',
+        background: '#07365c',
       }}
     >
-      <FishTankBoundary
-        fallback={
-          <div style={{ padding: 24, color: '#0f2d4a' }}>
-            The aquarium could not load. Try refresh.
-          </div>
-        }
-      >
-        <FishTank tank={tank} onAte={onAte} onTick={onTick} />
-      </FishTankBoundary>
+      <div style={{ position: 'absolute', inset: 0 }}>
+        <FishTankBoundary
+          fallback={
+            <div style={{ padding: 24, color: '#e7f6ff' }}>
+              The aquarium could not load. Try refresh.
+            </div>
+          }
+        >
+          <FishTank tank={tank} onAte={onAte} onTick={onTick} />
+        </FishTankBoundary>
+      </div>
       <Overlays tank={tank} muted={muted} onToggleMute={toggleMuted} />
     </div>
   )

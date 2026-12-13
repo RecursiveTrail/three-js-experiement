@@ -55,7 +55,7 @@ The first press may also start audio, because browsers block sound until a gestu
 |---|---|
 | Route | `/fish-tank`, id `fish-tank`, title `Fish Tank` |
 | Ladder | Off-ladder. Shader pond stays next. |
-| Camera | Outside the glass, looking in. Fixed. |
+| Camera | Outside the glass, looking in along −z. `frame.ts` places it so the front glass covers the viewport, including a phone held sideways. The page shell is the visual viewport (`viewport.ts`), not `100vw`, so the mobile browser bar does not leave the tank hanging off the side. Pixel ratio is capped at 2. |
 | School | About 18 low-poly fish inside the water volume. Five are friends. Small fish only. |
 | Giants | Shark and whale from the same CC0 pack. One at a time, a slow back-of-tank pass about every 90 seconds, alternating shark then whale. Not tied to keys. |
 | Friends | Bub, Gold, Dot, Zip, Pip. Distinct bright colors. |
@@ -114,6 +114,25 @@ Checked and not used:
 - Khronos `BarramundiFish.glb` is one realistic static fish.
 - [Left It Running reef kit](https://leftitrunning.itch.io/underwater-reef-shipwreck-kit) is CC0 GLB and has coral, kelp, and rocks, and it is AI-code-built. Out of this slice.
 
+## Realism
+
+The tank currently reads as flat color: a yellow sand box, one even blue volume, and a light from the corner. Make it read as an aquarium. Stay on the materials already locked. No new npm package. Do not undo fullscreen, the landscape visual-viewport shell, or the rare shark and whale.
+
+| Cue | Do this |
+|---|---|
+| Hood light | The key light is a spotlight above the center of the tank, aimed down, slightly warm. Keep a soft fill so the toddler view stays bright. |
+| Water surface | A plane on the waterline. Move its vertices in `useFrame` with a few sine waves. `MeshPhysicalMaterial`, not a `ShaderMaterial`. |
+| Depth | Shorten `attenuationDistance` so the back of the tank is bluer than the glass. The front stays clear enough to see the fish. The tint effect still replaces the color. |
+| Sand | A small canvas-generated grain texture on the sand mesh. No downloaded texture. |
+| Fish | On each clone, roughness about 0.35 and metalness 0 so they catch the hood light. Friend colors stay. |
+
+Leave these out. They are a different experiment, or they are too heavy for the phone landscape pass:
+
+- A custom water shader. That is shader pond.
+- drei `MeshTransmissionMaterial` and a caustics pass.
+- Pulling the camera back to show a rim. The glass still covers the viewport.
+- New asset downloads.
+
 ## Functional requirements
 
 1. Copy `src/experiments/_template` to `src/experiments/fish-tank`. Register the route in `src/app/experiments.ts` and `src/app/App.tsx`.
@@ -137,6 +156,8 @@ Checked and not used:
 - [ ] Mute is a button. Mashing keys does not mute.
 - [ ] The school is small fish only. A shark or a whale is not sitting in the tank at the start.
 - [ ] The giant schedule is shark at about 90 seconds, whale at about 180 seconds, one at a time, and mashing keys does not spawn another.
+- [ ] Light falls from above the tank. A waterline surface moves. The back of the water is deeper blue than the front. Sand is grained, not a flat color. Fish catch the light and keep their colors.
+- [ ] Fullscreen framing and the mobile landscape visual-viewport shell are still in place.
 - [ ] `public/assets/fish-tank/ATTRIBUTION.md` lists every third-party file and its CC0 source.
 - [ ] `learningNotes/fish-tank.md` exists.
 - [ ] `npm test` passes, including the new list assertion and the press-cycle unit test.

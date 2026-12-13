@@ -112,7 +112,7 @@ function FishActor({
     const cloned = cloneSkeleton(scene)
     const mat = new MeshStandardMaterial({
       color: entry.color,
-      roughness: 0.48,
+      roughness: 0.35,
       metalness: 0,
     })
     cloned.traverse((obj) => {

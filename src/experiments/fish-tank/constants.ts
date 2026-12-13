@@ -1,8 +1,6 @@
 import type { FriendName, RosterEntry, Vec3, WaterTint } from './reduce'
 
-export const CAMERA_POS: [number, number, number] = [0, 1.05, 3.55]
 export const CAMERA_FOV = 46
-export const LOOK_AT: [number, number, number] = [0, 0.62, 0]
 
 export const SKY_BG = '#b7e4ff'
 
@@ -27,6 +25,11 @@ export const FISH_SPECIES: readonly FishSpecies[] = [
 
 export const CORAL_URL = 'assets/fish-tank/coral.glb'
 export const SWIM_CLIP_NAME = 'Swim'
+
+export const GIANT_ASSETS = {
+  shark: { url: 'assets/fish-tank/shark.glb', scale: 0.000729, color: '#5d6e80' },
+  whale: { url: 'assets/fish-tank/whale.glb', scale: 0.001394, color: '#d5e6f0' },
+} as const
 
 export interface FishRosterEntry extends RosterEntry {
   readonly id: string

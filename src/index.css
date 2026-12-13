@@ -1,5 +1,11 @@
 html, body, #root { margin: 0; height: 100%; }
 
+.fish-tank-shell,
+.fish-tank-shell canvas {
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
 .mushika-run-shell {
   width: 100vw;
   height: 100vh;

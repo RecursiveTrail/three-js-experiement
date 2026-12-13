@@ -6,13 +6,15 @@ All bundled third-party files are CC0 (public domain). Attribution is not requir
 
 [Animated Fish Pack](https://quaternius.com/packs/animatedfish.html) — April 2018. The pack's `License.txt` is CC0 1.0 Universal ([legal code](https://creativecommons.org/publicdomain/zero/1.0/)). Same pack, uploaded by the author: [OpenGameArt — Animated Fish](https://opengameart.org/content/animated-fish).
 
-FBX was converted to GLB once. Only the three small fish are included. Shark and whale were not converted. Dolphin and manta ray were left out so the school reads as pet fish.
+FBX was converted to GLB once. The school uses the three small fish. Shark and whale are the rare back-of-tank guests, not school members. Dolphin and manta ray were left out so the school reads as pet fish.
 
 | File | Source file | Notes |
 |---|---|---|
 | `fish1.glb` | `FBX/Fish1.fbx` | Clip renamed to `Swim` |
 | `fish2.glb` | `FBX/Fish2.fbx` | Clip renamed to `Swim` |
 | `fish3.glb` | `FBX/Fish3.fbx` | Clownfish. Clip renamed to `Swim` |
+| `shark.glb` | `FBX/Shark.fbx` | Rare guest. Clip renamed to `Swim` |
+| `whale.glb` | `FBX/Whale.fbx` | Rare guest. Clip renamed to `Swim` |
 
 ## MiniPoly (CC0)
 

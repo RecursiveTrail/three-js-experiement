@@ -4,4 +4,6 @@ The school stays in the water because travel is code, not the swim clip. Each fr
 
 The camera stays outside the glass. This is a tank you watch, not a swim. `MeshPhysicalMaterial` transmission on the glass and the water is meant to be seen from the dry side. A local `RoomEnvironment` fed through `PMREMGenerator` is what makes that transmission read as glass. There is no underwater camera and no first-person loop.
 
-The fish files face +Z (the Face bone sits ahead of the Tail bone on the bind pose). An inner group turns that front onto the parent's local −Z with `setFromUnitVectors`. The outer group's `rotation.y` is `yawToFace` of the travel direction, so one heading drives the body. A visitor who pauses at the glass uses `yawToFace(0, 1)` and looks toward the camera, which sits on +Z.
+The fish files face +Z (the Face bone sits ahead of the Tail bone on the bind pose; the whale uses Head ahead of Tail the same way). An inner group turns that front onto the parent's local −Z with `setFromUnitVectors`. The outer group's `rotation.y` is `yawToFace` of the travel direction, so one heading drives the body. A visitor who pauses at the glass uses `yawToFace(0, 1)` and looks toward the camera, which sits on +Z.
+
+Shark and whale are not in that school. `giantAt` takes elapsed milliseconds only, so a key cannot spawn them. The first pass is a shark at 90 seconds, then a whale at 180 seconds, one at a time, swimming +X along the back (z = −0.22) and leaving past the side glass. Their group position is that path, not the clip.

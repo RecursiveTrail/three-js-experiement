@@ -1,7 +1,20 @@
 import { useGLTF } from '@react-three/drei'
-import { useThree } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo } from 'react'
-import { Box3, Color, DoubleSide, Mesh, PMREMGenerator, Vector3, type Group, type Material } from 'three'
+import {
+  Box3,
+  CanvasTexture,
+  Color,
+  DoubleSide,
+  Mesh,
+  PlaneGeometry,
+  PMREMGenerator,
+  RepeatWrapping,
+  SRGBColorSpace,
+  Vector3,
+  type Group,
+  type Material,
+} from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { assetUrl } from '../../shared/assetUrl'
 import {
@@ -11,7 +24,9 @@ import {
   SKY_BG,
   TINT_COLORS,
 } from './constants'
+import { GLASS_CENTER_Y, GLASS_CENTER_Z, GLASS_DEPTH, GLASS_HEIGHT, GLASS_WIDTH } from './frame'
 import type { WaterTint } from './reduce'
+import { waterSurfaceOffset } from './waterSurface'
 
 useGLTF.preload(assetUrl(CORAL_URL))
 
@@ -148,34 +163,107 @@ const PLANTS: readonly {
   { x: 1.15, z: -0.26, stemH: 0.2, topKind: 'sphere', topSize: 0.07, color: '#3bc069' },
 ]
 
+function useSandGrain() {
+  const texture = useMemo(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 128
+    canvas.height = 128
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return null
+    ctx.fillStyle = '#e4c27a'
+    ctx.fillRect(0, 0, 128, 128)
+    for (let i = 0; i < 2400; i++) {
+      const x = (i * 47) % 128
+      const y = (i * 91) % 128
+      const n = (i * 17) % 70
+      ctx.fillStyle = `rgb(${186 + n}, ${148 + (n % 36)}, ${68 + (n % 24)})`
+      ctx.fillRect(x, y, 1 + (i % 2), 1 + (i % 2))
+    }
+    const tex = new CanvasTexture(canvas)
+    tex.wrapS = RepeatWrapping
+    tex.wrapT = RepeatWrapping
+    tex.repeat.set(6, 3)
+    tex.colorSpace = SRGBColorSpace
+    tex.needsUpdate = true
+    return tex
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      texture?.dispose()
+    }
+  }, [texture])
+
+  return texture
+}
+
+function WaterSurface({ color }: { color: string }) {
+  const geom = useMemo(() => new PlaneGeometry(2.8, 1.02, 32, 12), [])
+  const base = useMemo(() => new Float32Array(geom.attributes.position.array), [geom])
+
+  useEffect(() => {
+    return () => {
+      geom.dispose()
+    }
+  }, [geom])
+
+  useFrame(({ clock }) => {
+    const pos = geom.attributes.position
+    const timeSec = clock.elapsedTime
+    for (let i = 0; i < pos.count; i++) {
+      const x = base[i * 3] ?? 0
+      const y = base[i * 3 + 1] ?? 0
+      pos.setZ(i, waterSurfaceOffset(x, y, timeSec))
+    }
+    pos.needsUpdate = true
+  })
+
+  return (
+    <mesh geometry={geom} position={[0, 1.3, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <meshPhysicalMaterial
+        color={color}
+        roughness={0.12}
+        metalness={0}
+        transmission={0.45}
+        thickness={0.08}
+        transparent
+        opacity={0.5}
+        side={DoubleSide}
+        depthWrite={false}
+      />
+    </mesh>
+  )
+}
+
 export function TankSet({ tint }: { tint: WaterTint | null }) {
   const waterColor = tint ? TINT_COLORS[tint] : DEFAULT_TINT_COLOR
+  const sandMap = useSandGrain()
 
   return (
     <group>
       <color attach="background" args={[SKY_BG]} />
       <TankEnvironment />
 
-      <ambientLight intensity={0.45} />
-      <hemisphereLight args={['#eef9ff', '#d6b782', 1.15]} />
-      <directionalLight
-        position={[2.2, 3.8, 2.4]}
-        intensity={1.75}
+      <ambientLight intensity={0.32} />
+      <hemisphereLight args={['#eef9ff', '#e7d3ae', 0.8]} />
+      <spotLight
+        position={[0, 2.55, 0.05]}
+        angle={0.58}
+        penumbra={0.6}
+        intensity={48}
+        decay={2}
+        distance={8}
+        color="#fff1cc"
         castShadow
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
-        shadow-camera-near={0.5}
-        shadow-camera-far={10}
-        shadow-camera-left={-2}
-        shadow-camera-right={2}
-        shadow-camera-top={2}
-        shadow-camera-bottom={-1}
+        shadow-bias={-0.0004}
       />
 
       {/* Sand bed */}
       <mesh position={[0, SAND_TOP_Y - 0.05, 0]} receiveShadow>
         <boxGeometry args={[2.92, 0.1, 1.14]} />
-        <meshStandardMaterial color="#e4c27a" roughness={0.95} />
+        <meshStandardMaterial color="#f0d59a" map={sandMap ?? undefined} roughness={0.92} />
       </mesh>
 
       {/* Coral */}
@@ -223,7 +311,7 @@ export function TankSet({ tint }: { tint: WaterTint | null }) {
         <meshPhysicalMaterial
           color={waterColor}
           attenuationColor={waterColor}
-          attenuationDistance={3.4}
+          attenuationDistance={1.65}
           transmission={0.72}
           roughness={0.04}
           thickness={0.8}
@@ -233,9 +321,11 @@ export function TankSet({ tint }: { tint: WaterTint | null }) {
         />
       </mesh>
 
+      <WaterSurface color={waterColor} />
+
       {/* Outer glass */}
-      <mesh position={[0, 0.72, 0]}>
-        <boxGeometry args={[3.04, 1.4, 1.26]} />
+      <mesh position={[0, GLASS_CENTER_Y, GLASS_CENTER_Z]}>
+        <boxGeometry args={[GLASS_WIDTH, GLASS_HEIGHT, GLASS_DEPTH]} />
         <meshPhysicalMaterial
           color="#e7f6ff"
           transmission={1}
