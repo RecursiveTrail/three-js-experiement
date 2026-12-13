@@ -33,6 +33,45 @@ export const MADAI_URL = 'assets/fish-tank/madai.glb'
  * in line with the small Quaternius fish (~0.32) so it sits in the water.
  */
 export const MADAI_SCALE = 0.72
+
+/** Two small swimmers share one GLB and one measured mount. */
+export const PHOTO_COPY_COUNT = 2
+
+/** One fierce swimmer per species. */
+export const FIERCE_COPY_COUNT = 1
+
+export type PhotoReach = 'small' | 'fierce'
+
+export interface PhotoSpecies {
+  readonly id: string
+  readonly url: string
+  readonly scale: number
+  /**
+   * Measured nose in the GLB, from the POSITION accessor.
+   * Longest axis is X. The dense, thicker head is at max X and the thin tail at min X.
+   */
+  readonly front: readonly [number, number, number]
+  readonly copies: number
+  readonly reach: PhotoReach
+}
+
+export const PHOTO_FISH: readonly PhotoSpecies[] = [
+  { id: 'madai', url: MADAI_URL, scale: MADAI_SCALE, front: [1, 0, 0], copies: PHOTO_COPY_COUNT, reach: 'small' },
+  { id: 'aji', url: 'assets/fish-tank/aji.glb', scale: 1.278, front: [1, 0, 0], copies: PHOTO_COPY_COUNT, reach: 'small' },
+  { id: 'katakuchi', url: 'assets/fish-tank/katakuchi.glb', scale: 2.458, front: [1, 0, 0], copies: PHOTO_COPY_COUNT, reach: 'small' },
+  { id: 'isaki_young', url: 'assets/fish-tank/isaki_young.glb', scale: 1.278, front: [1, 0, 0], copies: PHOTO_COPY_COUNT, reach: 'small' },
+  { id: 'kurodai', url: 'assets/fish-tank/kurodai.glb', scale: 0.799, front: [1, 0, 0], copies: PHOTO_COPY_COUNT, reach: 'small' },
+  { id: 'mebaru', url: 'assets/fish-tank/mebaru.glb', scale: 1.453, front: [1, 0, 0], copies: PHOTO_COPY_COUNT, reach: 'small' },
+  { id: 'shibudai', url: 'assets/fish-tank/shibudai.glb', scale: 0.799, front: [1, 0, 0], copies: PHOTO_COPY_COUNT, reach: 'small' },
+  // Fierce. Scale is 0.45 / measured length. Nose measured at +X, same cue as the small species.
+  { id: 'tachiuo', url: 'assets/fish-tank/tachiuo.glb', scale: 0.4529, front: [1, 0, 0], copies: FIERCE_COPY_COUNT, reach: 'fierce' },
+  { id: 'sawara', url: 'assets/fish-tank/sawara.glb', scale: 0.5616, front: [1, 0, 0], copies: FIERCE_COPY_COUNT, reach: 'fierce' },
+  { id: 'kamasu', url: 'assets/fish-tank/kamasu.glb', scale: 1.2853, front: [1, 0, 0], copies: FIERCE_COPY_COUNT, reach: 'fierce' },
+  { id: 'buri', url: 'assets/fish-tank/buri.glb', scale: 0.5609, front: [1, 0, 0], copies: FIERCE_COPY_COUNT, reach: 'fierce' },
+  { id: 'hiramasa', url: 'assets/fish-tank/hiramasa.glb', scale: 0.4992, front: [1, 0, 0], copies: FIERCE_COPY_COUNT, reach: 'fierce' },
+  { id: 'kihada', url: 'assets/fish-tank/kihada.glb', scale: 0.4493, front: [1, 0, 0], copies: FIERCE_COPY_COUNT, reach: 'fierce' },
+  { id: 'kasago', url: 'assets/fish-tank/kasago.glb', scale: 2.0423, front: [1, 0, 0], copies: FIERCE_COPY_COUNT, reach: 'fierce' },
+]
 export const SWIM_CLIP_NAME = 'Swim'
 
 export const GIANT_ASSETS = {
@@ -56,7 +95,8 @@ const FRIEND_SPECS: readonly { id: string; friend: FriendName; color: string }[]
 ]
 
 const SCHOOL_COLORS = ['#ff7a2f', '#ffd84d', '#33e6ff', '#ff6eb4', '#9eff3d'] as const
-const SCHOOL_COUNT = 13
+/** Unnamed cartoon fish besides the five friends. */
+const SCHOOL_COUNT = 4
 
 export const FISH_ROSTER: readonly FishRosterEntry[] = [
   ...FRIEND_SPECS.map((spec, index) => ({

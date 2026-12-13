@@ -30,11 +30,24 @@ The [Coral Reef Kit bundle](https://poly.pizza/bundle/Coral-Reef-Kit-ghN8EmbYa6)
 
 [Fish Kit](https://cda-social.github.io/fish/kit/fish-kit.zip) by なちゃっと (nachat). The zip's `LICENSE.txt` begins "Fish Kit — CC0 1.0 Universal" and dedicates the models, photos, code, and scripts to the public domain under CC0 1.0 ([legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode)).
 
-Only the red sea bream is in this folder. The kit's other species, cover photos, and `fish-kit.js` shader runtime are not included. The GLB has no animation clips. three.js embedded in the kit's `example.html` is MIT and is not part of this folder.
+Fourteen species are in this folder: seven small species, two swimmers each, and seven fierce species, one swimmer each. The kit's other species, cover photos, and `fish-kit.js` shader runtime are not included. None of these GLBs have animation clips. three.js embedded in the kit's `example.html` is MIT and is not part of this folder.
 
 | File | Source file | Notes |
 |---|---|---|
 | `madai.glb` | `fish-kit/fish/madai.glb` | Red sea bream. Photo texture kept. No clips. |
+| `aji.glb` | `fish-kit/fish/aji.glb` | Horse mackerel. Photo texture kept. No clips. |
+| `katakuchi.glb` | `fish-kit/fish/katakuchi.glb` | Anchovy. Photo texture kept. No clips. |
+| `isaki_young.glb` | `fish-kit/fish/isaki_young.glb` | Young chicken grunt. Photo texture kept. No clips. |
+| `kurodai.glb` | `fish-kit/fish/kurodai.glb` | Black sea bream. Photo texture kept. No clips. |
+| `mebaru.glb` | `fish-kit/fish/mebaru.glb` | Rockfish. Photo texture kept. No clips. |
+| `shibudai.glb` | `fish-kit/fish/shibudai.glb` | Star snapper. Photo texture kept. No clips. |
+| `tachiuo.glb` | `fish-kit/fish/tachiuo.glb` | Cutlassfish. Photo texture kept. No clips. |
+| `sawara.glb` | `fish-kit/fish/sawara.glb` | Spanish mackerel. Photo texture kept. No clips. |
+| `kamasu.glb` | `fish-kit/fish/kamasu.glb` | Barracuda. Photo texture kept. No clips. |
+| `buri.glb` | `fish-kit/fish/buri.glb` | Yellowtail. Photo texture kept. No clips. |
+| `hiramasa.glb` | `fish-kit/fish/hiramasa.glb` | Kingfish. Photo texture kept. No clips. |
+| `kihada.glb` | `fish-kit/fish/kihada.glb` | Yellowfin tuna. Photo texture kept. No clips. |
+| `kasago.glb` | `fish-kit/fish/kasago.glb` | Scorpionfish. Photo texture kept. No clips. |
 
 ## Made in this repo
 

@@ -131,15 +131,21 @@ A **Look** button, beside Mute, jumps to the next view and starts the hold again
 
 Extract the view index from elapsed time plus button skips as a pure function and unit-test it: at 0 seconds the view is front, just before 12 seconds it is still front, after the move it is corner, and one skip advances one view.
 
-## One photo fish
+## Mixed school
 
-Keep the low-poly school. Add a single photo fish so the parent can compare.
+The parent wants both styles, with more photo fish than cartoon fish on screen.
 
-Download [fish-kit.zip](https://cda-social.github.io/fish/kit/fish-kit.zip) (CC0, Fish Kit by なちゃっと). Commit only `madai.glb` (red sea bream). Record the source in `ATTRIBUTION.md`. Do not commit the zip, the shader runtime `fish-kit.js`, or the other species. That runtime targets Three r187 and is not how this scene swims.
+Cartoon fish that stay: the 5 named friends, plus 4 unnamed school fish. That is 9 cartoon fish. Cut the rest of the unnamed school. Do not remove the friends.
 
-The GLB has no animation clips. Cruise it with the school, and give the body a gentle sway in code. The kit's fish faces +z; measure that and mount it so the nose points along travel. Scale it to sit with the small fish, inside the water. Do not recolor it. It is not a friend.
+Photo fish: two of each of these seven smaller species, 14 fish. `madai` is already in the repo. Add `aji`, `katakuchi`, `isaki_young`, `kurodai`, `mebaru`, and `shibudai` from the same CC0 Fish Kit zip. Two swimmers share one GLB and one measured mount. Give the pair different start positions so they are not stacked.
 
-If `madai.glb` is missing from the zip, stop and say so. Do not substitute another pack.
+Also one each of the fierce species the parent is fine with: `tachiuo`, `sawara`, `kamasu`, `buri`, `hiramasa`, `kihada`, `kasago`. That is 7 more, 21 photo fish in all, still more than the 9 cartoon fish. Scale a fierce fish a little longer than the small photo fish, about 0.45 along its length, and keep it inside the water.
+
+Commit only those GLBs. Do not commit the zip or `fish-kit.js`. Record each file in `ATTRIBUTION.md`.
+
+Each GLB has no clips. Cruise them and sway the body in code. Measure each species' nose axis. `madai` faces +X, which disagrees with the kit README's +Z, so do not reuse `madaiMountQuaternion` for the others without measuring. Mount the measured nose onto parent −Z. Scale each small species so its world length stays about the same as madai (roughly 0.28 to 0.38). Fierce species stay near 0.45 and inside the water. Do not recolor them. They are not friends.
+
+If one file is missing from the zip, skip that species and say so. The photo count must still be higher than the cartoon count.
 
 ## Realism
 
@@ -187,7 +193,8 @@ Leave these out. They are a different experiment, or they are too heavy for the 
 - [ ] Fullscreen framing and the mobile landscape visual-viewport shell are still in place.
 - [ ] The view eases front, then corner, then high, about every 12 seconds, and stays outside the glass.
 - [ ] A Look button skips to the next view. Keys do not move the camera.
-- [ ] One photo madai swims with the school, textured, not recolored. The low-poly friends are still there. `fish-kit.js` is not in the repo.
+- [ ] Nine cartoon fish remain: the five friends plus four unnamed school fish.
+- [ ] Twenty-one photo fish swim with them: two each of madai, aji, katakuchi, isaki_young, kurodai, mebaru, and shibudai, plus one each of tachiuo, sawara, kamasu, buri, hiramasa, kihada, and kasago. Photo count is higher than cartoon count. Textures kept, not recolored, not friends. `fish-kit.js` is not in the repo.
 - [ ] `public/assets/fish-tank/ATTRIBUTION.md` lists every third-party file and its CC0 source.
 - [ ] `learningNotes/fish-tank.md` exists.
 - [ ] `npm test` passes, including the new list assertion and the press-cycle unit test.

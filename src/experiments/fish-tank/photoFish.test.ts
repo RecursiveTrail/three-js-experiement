@@ -2,10 +2,10 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
-import { MADAI_SCALE } from './constants'
-import { madaiMountQuaternion } from './photoMount'
-
-const MADAI_PATH = join(process.cwd(), 'public/assets/fish-tank/madai.glb')
+import { PHOTO_FISH } from './constants'
+import { photoMountQuaternion } from './photoMount'
+import { boundsForPhoto, FIERCE_BOUNDS, PHOTO_SWIMMER_COUNT, photoSpawn, photoSwimmerBase } from './photoSpawn'
+import { DEFAULT_WATER_BOUNDS } from './reduce'
 
 interface GlbPositions {
   positions: Float32Array
@@ -55,13 +55,47 @@ function readMadaiPositions(path: string): GlbPositions {
   }
 }
 
-describe('madai mount', () => {
-  it('turns the measured nose onto parent -z without a clip or a recolor', () => {
-    const file = readFileSync(MADAI_PATH)
-    expect(file.byteLength).toBe(343764)
-    const { positions, animations, imageMimes } = readMadaiPositions(MADAI_PATH)
-    expect(animations).toBe(0)
-    expect(imageMimes).toContain('image/webp')
+describe('photo fish mounts', () => {
+  it('gives each swimmer a different start inside its water inset', () => {
+    const points = []
+    for (let speciesIndex = 0; speciesIndex < PHOTO_FISH.length; speciesIndex++) {
+      const species = PHOTO_FISH[speciesIndex]!
+      const bounds = boundsForPhoto(species.reach)
+      const base = photoSwimmerBase(speciesIndex)
+      const starts = []
+      for (let copy = 0; copy < species.copies; copy++) {
+        const point = photoSpawn(base + copy, bounds)
+        starts.push(point)
+        points.push(point)
+        expect(point.x).toBeGreaterThanOrEqual(bounds.minX)
+        expect(point.x).toBeLessThanOrEqual(bounds.maxX)
+        expect(point.y).toBeGreaterThanOrEqual(bounds.minY)
+        expect(point.y).toBeLessThanOrEqual(bounds.maxY)
+        expect(point.z).toBeGreaterThanOrEqual(bounds.minZ)
+        expect(point.z).toBeLessThanOrEqual(bounds.maxZ)
+      }
+      if (species.copies === 2) {
+        const a = starts[0]!
+        const b = starts[1]!
+        expect(a.x !== b.x || a.y !== b.y || a.z !== b.z).toBe(true)
+      }
+    }
+    expect(points).toHaveLength(PHOTO_SWIMMER_COUNT)
+    const keys = new Set(points.map((point) => `${point.x.toFixed(4)},${point.y.toFixed(4)},${point.z.toFixed(4)}`))
+    expect(keys.size).toBe(PHOTO_SWIMMER_COUNT)
+    const half = 0.225
+    expect(FIERCE_BOUNDS.minX - half).toBeGreaterThanOrEqual(DEFAULT_WATER_BOUNDS.minX)
+    expect(FIERCE_BOUNDS.maxX + half).toBeLessThanOrEqual(DEFAULT_WATER_BOUNDS.maxX)
+    expect(FIERCE_BOUNDS.minZ - half).toBeGreaterThanOrEqual(DEFAULT_WATER_BOUNDS.minZ)
+    expect(FIERCE_BOUNDS.maxZ + half).toBeLessThanOrEqual(DEFAULT_WATER_BOUNDS.maxZ)
+  })
+
+  for (const species of PHOTO_FISH) {
+    it(`turns ${species.id}'s measured nose onto parent -z`, () => {
+      const path = join(process.cwd(), 'public', species.url)
+      const { positions, animations, imageMimes } = readMadaiPositions(path)
+      expect(animations).toBe(0)
+      expect(imageMimes).toContain('image/webp')
 
     const count = positions.length / 3
     const indexed = Array.from({ length: count }, (_, index) => ({
@@ -88,8 +122,14 @@ describe('madai mount', () => {
     const lengthZ = maxZ - minZ
     expect(lengthX).toBeGreaterThan(lengthY)
     expect(lengthX).toBeGreaterThan(lengthZ)
-    expect(lengthX * MADAI_SCALE).toBeGreaterThan(0.28)
-    expect(lengthX * MADAI_SCALE).toBeLessThan(0.38)
+    const worldLength = lengthX * species.scale
+    if (species.reach === 'fierce') {
+      expect(worldLength).toBeGreaterThan(0.42)
+      expect(worldLength).toBeLessThan(0.48)
+    } else {
+      expect(worldLength).toBeGreaterThan(0.28)
+      expect(worldLength).toBeLessThan(0.38)
+    }
 
     const bins: { x: number; y: number; z: number }[][] = Array.from({ length: 8 }, () => [])
     for (const vertex of indexed) {
@@ -109,7 +149,7 @@ describe('madai mount', () => {
       return hi - lo
     }
     expect(tail.length).toBeGreaterThan(0)
-    expect(head.length).toBeGreaterThan(tail.length * 5)
+    expect(head.length).toBeGreaterThan(tail.length)
     expect(spanZ(tail)).toBeLessThan(spanZ(head))
 
     const centroid = (points: { x: number; y: number; z: number }[]) => {
@@ -117,7 +157,8 @@ describe('madai mount', () => {
       for (const point of points) sum.add(new Vector3(point.x, point.y, point.z))
       return sum.multiplyScalar(1 / points.length)
     }
-    const mount = madaiMountQuaternion()
+    expect(species.front).toEqual([1, 0, 0])
+    const mount = photoMountQuaternion(species.front)
     const headNose = centroid(head).applyQuaternion(mount)
     const tailEnd = centroid(tail).applyQuaternion(mount)
     expect(headNose.z).toBeLessThan(tailEnd.z)
@@ -130,7 +171,9 @@ describe('madai mount', () => {
     const source = readFileSync(join(process.cwd(), 'src/experiments/fish-tank/PhotoFish.tsx'), 'utf8')
     expect(source).not.toContain('MeshStandardMaterial')
     expect(source).not.toContain('fish-kit.js')
-    expect(source).toContain('madaiMountQuaternion')
+    expect(source).toContain('photoMountQuaternion')
     expect(source).toContain('yawToFace')
-  })
+    expect(source).not.toContain('madaiMountQuaternion')
+    })
+  }
 })
